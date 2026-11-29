@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeSync — Sign In or Create Account</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="auth-body">
+    <div class="theme-float">
+        <button id="themeToggle" class="icon-btn" title="Switch Light/Night Mode">
+            <i data-lucide="moon"></i>
+        </button>
+    </div>
+
+    <div class="auth-container">
+        <div class="auth-brand">
+            <div class="brand-badge"><i data-lucide="activity"></i></div>
+            <h1>LifeSync</h1>
+            <p>Personal Fitness, Finance, Sleep & Habit Analytics</p>
+        </div>
+
+        <div class="auth-tabs">
+            <button class="auth-tab active" data-target="loginForm">Sign In</button>
+            <button class="auth-tab" data-target="registerForm">Create Account</button>
+        </div>
+
+        <div id="authAlert" class="alert hidden"></div>
+
+        <form id="loginForm" class="auth-form">
+            <div class="form-group">
+                <label>Username or Email</label>
+                <div class="input-icon">
+                    <i data-lucide="user"></i>
+                    <input type="text" name="login_id" placeholder="Enter username or email" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <div class="input-icon">
+                    <i data-lucide="lock"></i>
+                    <input type="password" name="password" placeholder="Enter password" required>
+                </div>
+            </div>
+            <div class="form-row-between">
+                <label class="checkbox-label">
+                    <input type="checkbox" name="remember" checked>
+                    <span>Remember this account</span>
+                </label>
+            </div>
+            <button type="submit" class="btn-primary full-width">
+                <i data-lucide="log-in"></i> Sign In
+            </button>
+        </form>
+
+        <form id="registerForm" class="auth-form hidden">
+            <div class="form-group">
+                <label>Full Name</label>
+                <div class="input-icon">
+                    <i data-lucide="badge-check"></i>
+                    <input type="text" name="full_name" placeholder="e.g. Kairo" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Username</label>
+                <div class="input-icon">
+                    <i data-lucide="at-sign"></i>
+                    <input type="text" name="username" placeholder="e.g. kairo_xeno" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Email Address</label>
+                <div class="input-icon">
+                    <i data-lucide="mail"></i>
+                    <input type="email" name="email" placeholder="kairo@example.com" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Password (min 6 characters)</label>
+                <div class="input-icon">
+                    <i data-lucide="key-round"></i>
+                    <input type="password" name="password" minlength="6" placeholder="Create password" required>
+                </div>
+            </div>
+            <button type="submit" class="btn-primary full-width">
+                <i data-lucide="user-plus"></i> Register Account
+            </button>
+        </form>
+    </div>
+
+    <script src="assets/js/auth.js"></script>
+</body>
+</html>

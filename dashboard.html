@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeSync — Personal Analytics Dashboard</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-left">
+            <div class="brand-mini"><i data-lucide="activity"></i> <span>LifeSync</span></div>
+            <nav class="nav-pills">
+                <button class="nav-pill active" data-view="overviewView"><i data-lucide="pie-chart"></i> Monthly Overview</button>
+                <button class="nav-pill" data-view="dailyView"><i data-lucide="calendar-check"></i> Daily Log & Check</button>
+                <button class="nav-pill" data-view="calendarView"><i data-lucide="calendar"></i> Calendar</button>
+                <button class="nav-pill" data-view="tableView"><i data-lucide="table"></i> Monthly Table</button>
+                <button class="nav-pill" data-view="profileView"><i data-lucide="user-circle"></i> Profile & Lifetime</button>
+            </nav>
+        </div>
+
+        <div class="topbar-right">
+            <div class="month-picker">
+                <button id="prevMonthBtn" class="icon-btn"><i data-lucide="chevron-left"></i></button>
+                <input type="month" id="monthSelector">
+                <button id="nextMonthBtn" class="icon-btn"><i data-lucide="chevron-right"></i></button>
+            </div>
+            <button id="themeToggle" class="icon-btn" title="Toggle Light / Night Mode">
+                <i data-lucide="moon"></i>
+            </button>
+            <button id="logoutBtn" class="btn-outline-danger" title="Sign Out">
+                <i data-lucide="log-out"></i> <span>Logout</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="overviewView" class="view-section">
+            <div class="kpi-grid" id="monthlyKpiGrid"></div>
+
+            <div class="charts-grid-3">
+                <div class="card">
+                    <h3><i data-lucide="smile"></i> Monthly Mood & Sleep Distribution</h3>
+                    <div class="chart-box"><canvas id="moodCircleChart"></canvas></div>
+                </div>
+                <div class="card">
+                    <h3><i data-lucide="wallet"></i> Budget Usage Ratio</h3>
+                    <div class="chart-box"><canvas id="budgetCircleChart"></canvas></div>
+                </div>
+                <div class="card">
+                    <h3><i data-lucide="shield-check"></i> Clean Days vs Habit Days</h3>
+                    <div class="chart-box"><canvas id="habitCircleChart"></canvas></div>
+                </div>
+            </div>
+
+            <div class="charts-grid-2">
+                <div class="card">
+                    <h3><i data-lucide="trending-up"></i> Daily Weight & Sleep Score Trend</h3>
+                    <div class="chart-box-wide"><canvas id="trendLineChart"></canvas></div>
+                </div>
+                <div class="card">
+                    <h3><i data-lucide="flame"></i> Daily Smoking & Beer Intake</h3>
+                    <div class="chart-box-wide"><canvas id="habitBarChart"></canvas></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="dailyView" class="view-section hidden">
+            <div class="daily-layout">
+                <div class="card">
+                    <div class="card-header-flex">
+                        <h3><i data-lucide="edit-3"></i> Log Daily Metrics</h3>
+                        <input type="date" id="dailyDateInput" class="date-input">
+                    </div>
+
+                    <form id="dailyLogForm" class="grid-form">
+                        <div class="form-group">
+                            <label><i data-lucide="moon"></i> Bedtime (Last Night)</label>
+                            <input type="time" id="sleepTime" value="23:00">
+                        </div>
+                        <div class="form-group">
+                            <label><i data-lucide="sunrise"></i> Wake-up Time (Today)</label>
+                            <input type="time" id="wakeTime" value="06:30">
+                        </div>
+                        <div class="form-group">
+                            <label><i data-lucide="scale"></i> Weight (kg)</label>
+                            <input type="number" step="0.1" id="weightKg" placeholder="e.g. 68.5">
+                        </div>
+                        <div class="form-group">
+                            <label><i data-lucide="dumbbell"></i> Workout Activity</label>
+                            <select id="workoutType">
+                                <option value="Rest">Rest Day</option>
+                                <option value="Running">Running</option>
+                                <option value="Gym">Gym / Weights</option>
+                                <option value="Home Workout">Home Workout</option>
+                                <option value="Sports">Sports</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label><i data-lucide="arrow-down-circle"></i> Pocket Money Received</label>
+                            <input type="number" step="100" id="incomeAmount" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label><i data-lucide="arrow-up-circle"></i> Daily Expense</label>
+                            <input type="number" step="100" id="expenseAmount" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label><i data-lucide="tag"></i> Expense Category</label>
+                            <select id="expenseCategory">
+                                <option value="Food">Food & Drinks</option>
+                                <option value="Transport">Transport</option>
+                                <option value="Gaming">Gaming / Entertainment</option>
+                                <option value="Habits">Smoking / Beer</option>
+                                <option value="Shopping">Shopping / Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label><i data-lucide="cigarette"></i> Cigarettes (Sticks)</label>
+                            <input type="number" min="0" id="cigarettes" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label><i data-lucide="beer"></i> Beer (Cans/Bottles)</label>
+                            <input type="number" min="0" id="beers" value="0">
+                        </div>
+                        <div class="form-group full-span">
+                            <label><i data-lucide="file-text"></i> Daily Notes</label>
+                            <input type="text" id="notes" placeholder="How did today go?">
+                        </div>
+                        <div class="full-span">
+                            <button type="submit" class="btn-primary full-width">
+                                <i data-lucide="save"></i> Save Daily Record
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card" id="dailyResultCard"></div>
+            </div>
+        </section>
+
+        <section id="calendarView" class="view-section hidden">
+            <div class="card">
+                <div class="card-header-flex">
+                    <h3><i data-lucide="calendar"></i> Monthly Activity Calendar</h3>
+                    <span class="muted-text">Click any date to inspect or edit that day</span>
+                </div>
+                <div class="calendar-weekdays">
+                    <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+                </div>
+                <div id="calendarGrid" class="calendar-grid"></div>
+            </div>
+        </section>
+
+        <section id="tableView" class="view-section hidden">
+            <div class="card">
+                <h3><i data-lucide="table"></i> All-Time Monthly Summary Table</h3>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Month</th>
+                                <th>Avg Sleep & Mood</th>
+                                <th>Weight Change</th>
+                                <th>Workouts</th>
+                                <th>Income</th>
+                                <th>Expense</th>
+                                <th>Balance</th>
+                                <th>Cigarettes</th>
+                                <th>Beers</th>
+                            </tr>
+                        </thead>
+                        <tbody id="monthlyTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="profileView" class="view-section hidden">
+            <div class="profile-hero card">
+                <div class="profile-identity">
+                    <div class="avatar-circle" id="profileAvatar">U</div>
+                    <div>
+                        <h2 id="profileFullName">User Name</h2>
+                        <p class="muted-text">@<span id="profileUsername">username</span> • <span id="profileEmail">email</span></p>
+                        <div class="tenure-badge">
+                            <i data-lucide="award"></i>
+                            <span>Active Member: <strong id="profileAccountAge">0 Days</strong> (Joined <span id="profileJoinedDate">-</span>)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="goalsForm" class="goals-inline-form">
+                    <div class="form-group">
+                        <label>Height (cm)</label>
+                        <input type="number" step="0.5" id="goalHeight">
+                    </div>
+                    <div class="form-group">
+                        <label>Target Weight (kg)</label>
+                        <input type="number" step="0.5" id="goalWeight">
+                    </div>
+                    <button type="submit" class="btn-primary"><i data-lucide="check"></i> Update Goals</button>
+                </form>
+            </div>
+
+            <div class="kpi-grid" id="lifetimeKpiGrid"></div>
+
+            <div class="charts-grid-2">
+                <div class="card">
+                    <h3><i data-lucide="heart-pulse"></i> Lifetime Mood & Sleep Score Journey (Since Day 1)</h3>
+                    <div class="chart-box-wide"><canvas id="lifetimeMoodLineChart"></canvas></div>
+                </div>
+                <div class="card">
+                    <h3><i data-lucide="pie-chart"></i> Overall Lifetime Mood Breakdown</h3>
+                    <div class="chart-box-wide"><canvas id="lifetimeMoodDoughnutChart"></canvas></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
